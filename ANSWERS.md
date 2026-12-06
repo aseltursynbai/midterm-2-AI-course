@@ -152,7 +152,8 @@ Working: 900 + 3200 + 1400 = 5500 (bodies of the three unused skills; all descri
 
 Working: 400 + 0.95·(-100) + 0.95²·500 + 0.95³·700 = 400 - 95 + 451.25 + 600.1625
 
-**Why:** with γ = 0, the agent only cares about the immediate reward R₁. Like a worker chasing quick bonuses, it closes invoices fast while ignoring future penalties, supplier disputes, or fraud losses.
+**Why:** "}
+With γ = 0.95, the agent values future rewards but discounts them over time. This means delayed benefits and penalties still matter, although their influence becomes smaller the further into the future they occu
 
 ### Q4
 **Number:** -282800
