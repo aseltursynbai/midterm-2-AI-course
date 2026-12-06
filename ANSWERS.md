@@ -64,7 +64,7 @@ By invoice type:
 | usd | 12 | 12 | 1.0 | 9 | 0.75 |
 | messy | 12 | 11 | 0.9167 | 5 | 0.4167 |
 
-Overlap: The Wilson confidence intervals do not overlap: the workflow's upper bound (0.819) is below the agent's lower bound (0.835). This suggests that the agent performed more accurately than the workflow on the test set. However, since the evaluation included only 40 invoices, the results should be interpreted with caution and may not fully represent performance on a larger dataset. The difference between the interval boundaries is relatively small (0.016). Looking at individual invoice types, the performance gap is particularly noticeable for USD and messy invoices, while the results for KZT invoices are relatively similar (15/16 versus 14/16).
+**Overlap:**  The Wilson confidence intervals do not overlap: the workflow's upper bound (0.819) is below the agent's lower bound (0.835). This suggests that the agent performed more accurately than the workflow on the test set. However, since the evaluation included only 40 invoices, the results should be interpreted with caution and may not fully represent performance on a larger dataset. The difference between the interval boundaries is relatively small (0.016). Looking at individual invoice types, the performance gap is particularly noticeable for USD and messy invoices, while the results for KZT invoices are relatively similar (15/16 versus 14/16).
 
 | design | P(5 correct in a row) = p^5 | expected wrong per night = (1 - p) × 1600 |
 |---|---|---|
