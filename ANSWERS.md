@@ -1,6 +1,6 @@
 Midterm 2: answers
 
-GitHub username: lunarakim Session code: COMET-33 Fingerprint: 25e912b7
+GitHub username: code: COMET-33 Fingerprint: 25e912b7
 
 AI-use declaration
 
