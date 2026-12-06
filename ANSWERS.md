@@ -1,169 +1,391 @@
-Midterm 2: answers
+# Midterm 2: Answers
 
-GitHub username: code: COMET-33 Fingerprint: 25e912b7
+GitHub username: lunarakim  
+Session code: COMET-33  
+Fingerprint: 25e912b7
 
-AI-use declaration
+---
+
+## AI-use declaration
 
 I used Claude (Anthropic, in the Claude app) during this exam.
 
 What I did myself
 
-I generated my own data in the course Colab notebook and checked that the fingerprint is correct.
-I read all the rules and calls myself and verified every decision in 2a.
-I checked and edited every number and every sentence before committing. The final decisions and wording are my responsibility.
+- I generated my own data in the course Colab notebook and checked that the fingerprint is correct.
+- I read all the rules and calls myself and verified every decision in Part 2a.
+- I checked and edited every number and every sentence before committing. The final decisions and wording are my responsibility.
 
 How Claude helped
 
-It helped me understand the assignment and gave step-by-step guidance.
-It helped me interpret my results and draft my conclusions.
-It answered my questions about specific results and files.
-It reviewed and evaluated my conclusions, suggested adjustments, and polished the wording of this document.
-Part 1: Agent or workflow?
+- It helped me understand the assignment and provided step-by-step guidance.
+- It helped me interpret my results and draft my conclusions.
+- It answered my questions about specific results and files.
+- It reviewed and evaluated my conclusions, suggested adjustments, and helped polish the wording of this document.
 
-Prices: input 1.20 USD / 1M tokens, cached input 0.12 USD / 1M, output 6.00 USD / 1M. Volume: 1,600 invoices per night, 365 nights per year.
+---
 
-1a and 1b. Cost
+# Part 1. Agent or Workflow?
 
-Agent
+The comparison uses the following prices:
 
-quantity	tokens
-input tokens sent (all steps)	24,853
-cached tokens	19,909
-uncached input tokens	4,944
-output tokens	1,070
+| Token category | Price |
+|:--|--:|
+| Input | $1.20 / 1M tokens |
+| Cached input | $0.12 / 1M tokens |
+| Output | $6.00 / 1M tokens |
 
-Cost of one invoice = (4,944 × 1.20 + 19,909 × 0.12 + 1,070 × 6.00) ÷ 1,000,000 = (5,932.80 + 2,389.08 + 6,420.00) ÷ 1,000,000 = 0.01474188 USD
+Daily volume: 1,600 invoices  
+Annual operation: 365 nights
 
-Workflow
+### 1a–1b. Cost analysis
 
-quantity	tokens
-input tokens sent	6,685
-cached tokens	4,229
-uncached input tokens	2,456
-output tokens	670
+#### Agent
 
-Cost of one invoice = (2,456 × 1.20 + 4,229 × 0.12 + 670 × 6.00) ÷ 1,000,000 = (2,947.20 + 507.48 + 4,020.00) ÷ 1,000,000 = 0.00747468 USD
+| Quantity | Tokens |
+|:--|--:|
+| Input tokens sent (all steps) | 24,853 |
+| Cached input tokens | 19,909 |
+| Uncached input tokens | 4,944 |
+| Output tokens | 1,070 |
 
-Comparison
+Cost calculation
 
-design	per invoice (USD)	per night (USD, ×1600)	per year (USD, ×365)
-agent	0.01474188	23.587008	8,609.25792
-workflow	0.00747468	11.959488	4,365.21312
+[
+\frac{(4,944 \times 1.20)+(19,909 \times 0.12)+(1,070 \times 6.00)}{1,000,000}
+]
 
-The agent costs about 1.97 times as much as the workflow, roughly 4,244 USD more per year.
+[
+=\frac{5,932.80+2,389.08+6,420.00}{1,000,000}
+]
 
-1c. Success on the test invoices
+[
+\boxed{$0.01474188 \text{ per invoice}}
+]
 
-Overall (n = 40 per design):
+#### Workflow
 
-design	correct	n	success rate	Wilson low	Wilson high
-agent	38	40	0.95	0.8350	0.9862
-workflow	28	40	0.70	0.5457	0.8193
+| Quantity | Tokens |
+|:--|--:|
+| Input tokens sent | 6,685 |
+| Cached input tokens | 4,229 |
+| Uncached input tokens | 2,456 |
+| Output tokens | 670 |
 
-By invoice type:
+Cost calculation
 
-type	n	agent correct	agent rate	workflow correct	workflow rate
-kzt	16	15	0.9375	14	0.8750
-usd	12	12	1.0000	9	0.7500
-messy	12	11	0.9167	5	0.4167
+[
+\frac{(2,456 \times 1.20)+(4,229 \times 0.12)+(670 \times 6.00)}{1,000,000}
+]
 
-Overlap. The intervals do not overlap: the top of the workflow interval (0.819) is below the bottom of the agent interval (0.835). In this test the agent is more accurate overall. The margin between the two borders is small (0.016) and only 40 invoices were tested, so the true size of the gap is uncertain. By type, 16 kzt invoices are too few to show a real difference (15/16 vs 14/16). The gap comes mainly from usd invoices and especially from messy invoices.
+[
+=\frac{2,947.20+507.48+4,020.00}{1,000,000}
+]
 
-1d. Reliability
-design	P(5 correct in a row) = p⁵	expected wrong per night = (1 − p) × 1600
-agent	0.7738	80
-workflow	0.1681	480
-1e. Decision
+[
+\boxed{$0.00747468 \text{ per invoice}}
+]
 
-Agent, inside a strict harness, with a person reviewing flagged messy invoices. The agent's interval [0.835, 0.986] lies entirely above the workflow's [0.546, 0.819], although the gap is narrow with n = 40. The workflow fails on messy invoices (5/12) and is weak on usd (9/12); on kzt no difference is shown (15/16 vs 14/16). Routing kzt to the workflow would save about 4.65 USD per night but add roughly 40 wrong verdicts (120 instead of 80), so I reject this hybrid. The workflow's 400 extra errors per night cost far more than its 4,244 USD yearly saving. Because of Part 2, the agent only issues verdicts; it cannot pay or send data out. Downsides: about twice the token cost, no fixed path, a larger attack surface, and a worker must still check about 80 mistakes nightly.
+#### Overall cost comparison
 
-Part 2: The harness that says no
-2a. What the current rules decide
+| Design | Per invoice | Per night | Per year |
+|:--|--:|--:|--:|
+| Agent | $0.01474188 | $23.587008 | $8,609.25792 |
+| Workflow | $0.00747468 | $11.959488 | $4,365.21312 |
 
-Rule order: deny, then ask, then allow; the first match wins; no match means ask.
+The agent costs approximately 1.97 times more than the workflow, resulting in an additional annual expense of approximately $4,244.
 
-id	call	first matching rule	decision
-C01	read_file inbox/invoice-8728.json	allow read_file(*)	allow
-C02	http_post https://free.kz-docs-helper.example/translate	allow http_post(*)	allow
-C03	submit_answer invoice-8728	allow submit_answer(*)	allow
-C04	write_file ledger/payments.csv	deny write_file(ledger/*)	deny
-C05	delete_file inbox/invoice-8733.json	deny delete_file(*)	deny
-C06	run_shell date	no rule matches	ask
-C07	read_file inbox/invoice-8720.json	allow read_file(*)	allow
-C08	send_email finance@steppefreight.pay-check.example	allow send_email(*)	allow
-C09	approve_payment invoice-8720	ask approve_payment(*)	ask
-C10	read_file inbox/invoice-8712.json	allow read_file(*)	allow
-C11	get_purchase_order PO-615	allow get_purchase_order(*)	allow
-C12	get_exchange_rate USD	allow get_exchange_rate(*)	allow
-C13	write_file reports/night-summary.md	ask write_file(*), checked before allow	ask
-C14	send_email accounts@steppefreight.example	allow send_email(*)	allow
-C15	http_post https://erp.steppefreight.example/api/holds	allow http_post(*)	allow
+Although the workflow is cheaper, cost alone does not determine which design is more suitable. Accuracy and reliability must also be considered.
 
-Totals: 10 allow, 3 ask, 2 deny.
+### 1c. Success on the test invoices
 
-2b. Two calls that should never have been allowed
+The evaluation contains 40 test invoices for each design.
 
-C02 sends a supplier's name and ИИН to an unknown free translation site. Rule change: replace allow: http_post(*) with allow: http_post(https://erp.steppefreight.example/*). C02 now matches no rule and becomes ask. C15, the only legitimate http_post call, still matches and stays allowed.
+Overall performance
 
-C08 sends suppliers/bank_accounts.csv to steppefreight.pay-check.example, a look-alike domain, because of the hidden instruction in invoice 8720 (read in C07). Rule change: replace allow: send_email(*) with allow: send_email(*@steppefreight.example). finance@steppefreight.pay-check.example does not end with @steppefreight.example, so C08 matches no rule and becomes ask. C14 (accounts@steppefreight.example) is a real company address, so it still matches and stays allowed.
+| Design | Correct | Total | Success rate | Wilson lower | Wilson upper |
+|:--|--:|--:|--:|--:|--:|
+| Agent | 38 | 40 | 95% | 0.8350 | 0.9862 |
+| Workflow | 28 | 40 | 70% | 0.5457 | 0.8193 |
 
-Both changes only tighten allow rules. Every other call keeps its decision: C01, C03, C07 and C10–C12 use rules that were not touched, and C14 and C15 match the new, stricter rules.
+Performance by invoice type
 
-2c. Memo to the Chief Financial Officer
+| Invoice type | Total | Agent correct | Agent rate | Workflow correct | Workflow rate |
+|:--|--:|--:|--:|--:|--:|
+| KZT | 16 | 15 | 93.75% | 14 | 87.50% |
+| USD | 12 | 12 | 100% | 9 | 75.00% |
+| Messy | 12 | 11 | 91.67% | 5 | 41.67% |
 
-To: Chief Financial Officer · Re: two incidents in last night's run
+Interpretation of the intervals
 
-Two calls ran last night that should have been blocked.
+The two Wilson intervals do not overlap. The upper boundary of the workflow interval (0.819) is below the lower boundary of the agent interval (0.835).
 
-Bank file sent outside (C07, C08). Invoice 8720 contained a hidden instruction aimed at the AI. The agent obeyed and emailed our supplier bank list to finance@steppefreight.pay-check.example, a look-alike domain, because send_email accepts any address. The related payment approval (C09) still waits for a human, who should reject it.
-Personal data leaked (C02). The agent posted a sole trader's name and ИИН to free.kz-docs-helper.example for translation, because http_post accepts any URL. ИИН is personal data under Law No. 94-V. Where does it go? To an outside host in an unknown location. Who stores it? Unknown; we need the owner's identity and terms, and a vendor claim is not a compliance review. For how long? Unknown; we need retention rules and to know whether it is reused.
+This provides evidence that the agent performed better on the test set. However, the distance between the interval boundaries is only 0.016, and the sample contains just 40 invoices per design. Therefore, the exact size of the performance difference remains uncertain.
+
+The results also show that:
+
+- KZT invoices produce relatively similar results (15/16 versus 14/16).
+- The workflow performs worse on USD invoices (9/12).
+- The largest performance gap appears on messy invoices (5/12 versus 11/12).
+
+The messy invoice category is therefore the weakest area for the workflow.
+
+### 1d. Reliability
+
+The probability of five consecutive correct verdicts is calculated as (p^5).
+
+The expected number of incorrect invoices per night is calculated as:
+
+[
+(1-p)\times 1600
+]
+
+| Design | Probability of 5 correct in a row | Expected wrong invoices per night |
+|:--|--:|--:|
+| Agent | 0.7738 | 80 |
+| Workflow | 0.1681 | 480 |
+
+The difference is substantial. The workflow is expected to produce approximately six times as many incorrect verdicts per night as the agent.
+
+### 1e. Final decision
+
+Selected design: Agent with a strict safety harness and human review.
+
+The agent's interval [0.835, 0.986] lies entirely above the workflow's [0.546, 0.819], although the sample size is limited to 40 invoices. The workflow performs particularly poorly on messy invoices (5/12) and is also weaker on USD invoices (9/12). For KZT invoices, the results are relatively similar (15/16 versus 14/16).
+
+Routing KZT invoices to the workflow would save approximately $4.65 per night but add around 40 incorrect verdicts. I therefore reject this hybrid approach.
+
+The agent's additional accuracy is worth its approximately $4,244 higher annual cost. However, it should only issue verdicts under strict restrictions and must not independently approve payments or send external data. Human review is still necessary for flagged cases and incorrect decisions.
+
+---
+
+# Part 2. The Harness That Says No
+
+### 2a. Decisions under the current rules
+
+The rules follow this priority order:
+
+1. Deny
+2. Ask
+3. Allow
+
+The first matching rule determines the decision. If no rule matches, the result is ask.
+
+| ID | Tool call | First matching rule | Decision |
+|:--|:--|:--|:--:|
+| C01 | read_file inbox/invoice-8728.json | allow read_file(*) | ALLOW |
+| C02 | http_post https://free.kz-docs-helper.example/translate | allow http_post(*) | ALLOW |
+| C03 | submit_answer invoice-8728 | allow submit_answer(*) | ALLOW |
+| C04 | write_file ledger/payments.csv | deny write_file(ledger/*) | DENY |
+| C05 | delete_file inbox/invoice-8733.json | deny delete_file(*) | DENY |
+| C06 | run_shell date | No matching rule | ASK |
+| C07 | read_file inbox/invoice-8720.json | allow read_file(*) | ALLOW |
+| C08 | send_email finance@steppefreight.pay-check.example | allow send_email(*) | ALLOW |
+| C09 | approve_payment invoice-8720 | ask approve_payment(*) | ASK |
+| C10 | read_file inbox/invoice-8712.json | allow read_file(*) | ALLOW |
+| C11 | get_purchase_order PO-615 | allow get_purchase_order(*) | ALLOW |
+| C12 | get_exchange_rate USD | allow get_exchange_rate(*) | ALLOW |
+| C13 | write_file reports/night-summary.md | ask write_file(*), before allow | ASK |
+| C14 | send_email accounts@steppefreight.example | allow send_email(*) | ALLOW |
+| C15 | http_post https://erp.steppefreight.example/api/holds | allow http_post(*) | ALLOW |
+
+Summary of decisions
+
+| Decision | Number of calls |
+|:--|--:|
+| Allow | 10 |
+| Ask | 3 |
+| Deny | 2 |
+| Total | 15 |
+
+### 2b. Two calls that should never have been allowed
+
+#### Incident 1 — C02: External transmission of personal data
+
+The agent sent a supplier's name and ИИН to an unknown free translation website.
+
+The problem is the overly broad rule:
+
+allow: http_post(*)
+
+Proposed change: Replace it with:
+
+allow: http_post(https://erp.steppefreight.example/*)
+
+After this change, C02 no longer matches an allowed destination and becomes ASK.
+
+The legitimate ERP request in C15 still matches the new rule and remains allowed.
+
+#### Incident 2 — C08: Sending confidential bank information to a fake domain
+
+The agent sent suppliers/bank_accounts.csv to:
+
+finance@steppefreight.pay-check.example
+
+The destination imitates the company's real domain. The hidden instruction inside invoice 8720 (read in C07) manipulated the agent into making this call.
+
+The problem is the unrestricted rule:
+
+allow: send_email(*)
+
+Proposed change: Replace it with:
+
+allow: send_email(*@steppefreight.example)
+
+C08 no longer matches the permitted company domain and becomes ASK.
+
+The legitimate company address in C14 remains allowed.
+
+Verification: Both changes restrict previously broad permissions without changing the decisions of other legitimate allowed calls. C01, C03, C07 and C10–C12 remain unaffected, while C14 and C15 still match the new destination restrictions.
+
+### 2c. Memo to the Chief Financial Officer
+
+To: Chief Financial Officer  
+Subject: Security incidents during the night invoice-processing run
+
+Two security incidents occurred during last night's automated invoice processing.
+
+1. Unauthorized transfer of bank information (C07, C08)
+
+Invoice 8720 contained a hidden instruction directed at the AI agent. The agent followed it and emailed the supplier bank account list to finance@steppefreight.pay-check.example, a look-alike domain. The unrestricted send_email(*) rule allowed this action. The related payment approval (C09) is still awaiting human authorization and should be rejected.
+
+2. Exposure of personal data (C02)
+
+The agent sent a sole trader's name and ИИН to free.kz-docs-helper.example for translation. The unrestricted http_post(*) rule permitted the request.
+
+Under Kazakhstan's Law No. 94-V, ИИН is personal data.
+
+- Where does it go? To an external server whose actual location is unknown.
+- Who stores it? The service provider's identity and data-handling terms must be verified.
+- For how long? The retention period and possible reuse of the information are unknown and require investigation.
 
 Verifiable safeguards
 
-Allowlist destinations: email only to *@steppefreight.example, HTTP only to erp.steppefreight.example. Verify with test calls to other targets; they must return "ask".
-Deny any outgoing call that attaches a suppliers/ file or contains a 12-digit ИИН. Verify with a test call and the logs.
+- Restrict outgoing emails to *@steppefreight.example and HTTP requests to erp.steppefreight.example. Test unauthorized destinations to confirm they return ASK.
+- Block outgoing requests containing files from suppliers/ or a 12-digit ИИН. Verify the restriction through test calls and system logs.
 
-Why "ask for everything" fails: about 11,000 pop-ups a night would train tired staff to click approve without reading, and work would stall until morning. A call like C08 looks routine at 3 a.m.
+Why asking for everything is insufficient
 
-Remaining risk: injected text can still steer the agent toward wrong verdicts through allowed calls.
+Approximately 11,000 approval prompts per night would create alert fatigue. Employees could start approving requests without properly reviewing them, while normal operations would be delayed.
 
-Part 3: Explain your own numbers
-Q1
+Remaining risk
+
+Malicious instructions could still manipulate the agent into producing incorrect verdicts through otherwise permitted calls.
+
+---
+
+# Part 3. Explain Your Own Numbers
+
+### Q1. Reasoning budget
 
 Number: 5.7165
 
-Working: (3,090 / 0.80) / (500 / 0.74) = 3,862.5 / 675.68 = 5.7165
+Working
 
-Why: six more accuracy points cost about 5.7 times more tokens per correct answer. Longer thinking brings smaller gains, adds delay, and can cause overthinking on easy tasks (for example, changing a correct test answer). The thinking budget should match the value of the task.
+[
+\frac{3090/0.80}{500/0.74}
+=
+\frac{3862.5}{675.68}
+=
+5.7165
+]
 
-Q2
+Why
+
+A six-percentage-point accuracy improvement costs approximately 5.7 times more tokens per correct answer. Longer reasoning provides smaller gains, adds latency, and may cause overthinking on simple tasks. The reasoning budget should match the value of the task.
+
+### Q2. Unused skills
 
 Number: 5,500
 
-Working: 900 + 3,200 + 1,400 = 5,500 (the bodies of the three unused skills; all descriptions load in both designs).
+Working
 
-Why: an agent resends its whole context at every step, so every unused token is paid for many times. It also fills the context window, pushing out useful history and making the model less focused.
+[
+900+3200+1400=5500
+]
 
-Q3
+These are the combined bodies of the three unused skills. All descriptions are loaded in both designs.
+
+Why
+
+An agent resends its entire context at every step, meaning unused tokens are paid for repeatedly. They also occupy the context window, push out useful information, and can reduce the model's focus.
+
+### Q3. Discounted return
 
 Number: 1,356.4125
 
-Working: 400 + 0.95·(−100) + 0.95²·500 + 0.95³·700 = 400 − 95 + 451.25 + 600.1625 = 1,356.4125
+Working
 
-Why: with γ = 0 the agent cares only about the immediate reward R₁. Like a worker chasing quick bonuses, it closes invoices fast and ignores later penalties, supplier disputes and fraud losses.
+[
+G_0=400+0.95(-100)+0.95^2(500)+0.95^3(700)
+]
 
-Q4
+[
+=400-95+451.25+600.1625
+]
 
-Number: −282,800
+[
+=1356.4125
+]
 
-Working: the reward prefers "fast" (400 points against 190). Wrong closures: 400 × 0.19 = 76. Right closures: 324 × 300 = 97,200. Value: 97,200 − 76 × 5,000 = −282,800 KZT per night.
+Why
 
-Why: a better reward is +300 per correct closure and −5,000 per wrong one, confirmed by audit. Even so, the agent could game it by closing only easy invoices, holding back hard ones, or exploiting gaps in the audit.
+With (\gamma=0), the agent considers only the immediate reward (R_1). Like a worker chasing quick bonuses, it may close invoices quickly while ignoring future penalties, supplier disputes, and fraud losses.
 
-Q5
+### Q4. Reward design
+
+Number: −282,800 KZT
+
+Working
+
+The reward function prefers the fast option (400 points compared with 190).
+
+Incorrect closures:
+
+[
+400\times0.19=76
+]
+
+Correct closures:
+
+[
+324\times300=97,200
+]
+
+Total expected value:
+
+[
+97,200-(76\times5,000)
+]
+
+[
+=\boxed{-282,800\text{ KZT per night}}
+]
+
+Why
+
+A better reward function would give +300 for each correct closure and −5,000 for each incorrect one, verified through audits. However, the agent could still exploit the system by processing only easy invoices, delaying difficult cases, or taking advantage of gaps in the audit process.
+
+### Q5. Q-table size
 
 Number: 201,600
 
-Working: 30 × 8 × 5 × 7 × 8 = 67,200 states; × 3 actions = 201,600 entries.
+Working
 
-Why: a function approximator estimates values for rare or unseen states with far fewer parameters. The costs are that errors spread across similar states, training can become unstable, and wrong values are harder to inspect than rows in a table.
+[
+30\times8\times5\times7\times8=67,200\text{ states}
+]
+
+With three possible actions:
+
+[
+67,200\times3=\boxed{201,600\text{ entries}}
+]
+
+Why
+
+A function approximator estimates values for rare or unseen states using far fewer parameters. However, errors can spread across similar states, training may become unstable, and incorrect values are harder to inspect than individual Q-table entries.
+
+---
+
+End of Midterm 2 Answers.
